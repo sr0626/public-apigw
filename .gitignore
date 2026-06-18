@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# Terraform
+# ---------------------------------------------------------------------------
+# Local .terraform directories
+**/.terraform/*
+
+# State files (may contain secrets / real infra identifiers)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Plan output
+*.tfplan
+tfplan
+
+# CLI config
+.terraformrc
+terraform.rc
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keep the dependency lock file committed:
+#   .terraform.lock.hcl  (intentionally NOT ignored)
+
+# ---------------------------------------------------------------------------
+# Real variable values & secrets — never commit. The *.example is safe.
+# ---------------------------------------------------------------------------
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# ---------------------------------------------------------------------------
+# Build artifacts (Lambda zips, generated CA bundle)
+# ---------------------------------------------------------------------------
+build/
+
+# ---------------------------------------------------------------------------
+# Private CA / certificate material — NEVER commit (keys especially).
+# Generate locally as a deploy prerequisite (see README "Step 1 / Step 2").
+# ---------------------------------------------------------------------------
+pki/
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+
+# ---------------------------------------------------------------------------
+# Editor / OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp

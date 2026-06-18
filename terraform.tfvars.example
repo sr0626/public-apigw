@@ -1,0 +1,35 @@
+# Copy to terraform.tfvars and fill in.
+
+aws_region = "us-east-1"
+
+# ARN of the internally signed cert you imported into ACM (see README).
+acm_certificate_arn = "arn:aws:acm:us-east-1:111122223333:certificate/REPLACE-ME"
+
+# VPC where the test-client Lambda runs (private hosted zone is attached here).
+vpc_id = "vpc-0123456789abcdef0"
+
+# Subnets for the Lambda ENIs. MUST have egress to the public API GW endpoint
+# (i.e. a route to a NAT gateway). Private subnets with NAT are typical.
+subnet_ids = [
+  "subnet-0aaa1111bbbb2222c",
+  "subnet-0ddd3333eeee4444f",
+]
+
+# Source IPs allowed to call the API. Include the VPC's NAT gateway EIP so the
+# test-client Lambda is permitted. Everything else gets 403 from the resource policy.
+allowed_cidr_blocks = [
+  "203.0.113.10/32", # <- your NAT gateway Elastic IP
+]
+
+# Paste the contents of ca.crt (the private CA root, plus any intermediates) so
+# the test-client Lambda trusts the internally signed server cert. Use a heredoc:
+#
+# private_ca_cert_pem = <<-EOT
+# -----BEGIN CERTIFICATE-----
+# ...your CA root cert...
+# -----END CERTIFICATE-----
+# EOT
+
+# api_domain_name  = "api.sateesh-poc.com"
+# hosted_zone_name = "sateesh-poc.com"
+# stage_name       = "v1"
